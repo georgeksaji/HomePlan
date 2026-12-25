@@ -3,217 +3,277 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7fb">
-  <title>Room Design Library</title>
+  <meta name="theme-color" content="#f4f5f2">
+  <title>Kandathiparambil | Home Designs</title>
   <style>
     :root {
-      color-scheme: light;
-      --bg: #f5f7fb;
-      --surface: #ffffff;
-      --ink: #172033;
-      --muted: #68738a;
-      --line: #e5eaf2;
-      --blue: #1769e0;
-      --blue-soft: #eaf2ff;
-      --shadow: 0 12px 34px rgba(25, 45, 78, .07);
+      --ink:#252b26; --muted:#737b73; --paper:#f4f5f2; --white:#fff;
+      --line:#e3e7e1; --green:#536b59; --green-dark:#354b3a;
+      --soft:#edf1ec; --shadow:0 14px 38px rgba(31,43,34,.065);
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
-      font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-    .shell { width: min(1080px, calc(100% - 40px)); margin: 0 auto; padding: 54px 0 64px; }
-    .topline { display:flex; align-items:center; gap:10px; color:var(--blue); font-size:12px; font-weight:750; letter-spacing:.12em; text-transform:uppercase; }
-    .mark { display:grid; place-items:center; width:30px; height:30px; border-radius:9px; color:white; background:var(--blue); font-size:15px; letter-spacing:0; }
-    h1 { margin:20px 0 8px; font-size:clamp(32px, 5vw, 48px); line-height:1.08; letter-spacing:-.045em; }
-    .intro { max-width:620px; margin:0; color:var(--muted); font-size:16px; }
-    .toolbar { display:flex; gap:12px; align-items:center; margin:34px 0 28px; }
-    .search { flex:1; min-width:0; position:relative; }
-    .search input {
-      width:100%; height:48px; padding:0 16px 0 44px; border:1px solid var(--line);
-      border-radius:12px; outline:none; background:var(--surface); color:var(--ink); font:inherit;
-      box-shadow:0 2px 8px rgba(25,45,78,.025);
-    }
-    .search input:focus { border-color:#8bb5f5; box-shadow:0 0 0 4px rgba(23,105,224,.09); }
-    .search svg { position:absolute; left:15px; top:15px; color:#8792a6; }
-    .count { color:var(--muted); white-space:nowrap; font-size:13px; }
-    .room { margin-top:30px; }
-    .room-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:13px; }
-    .room-head h2 { margin:0; font-size:20px; letter-spacing:-.02em; }
-    .room-meta { color:var(--muted); font-size:13px; }
-    .versions { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap:14px; }
-    .card {
-      display:flex; flex-direction:column; min-height:190px; padding:20px; background:var(--surface);
-      border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow);
-      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-    }
-    .card:hover { transform:translateY(-2px); border-color:#c8d9f4; box-shadow:0 16px 38px rgba(25,45,78,.10); }
-    .card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
-    .version { display:inline-flex; align-items:center; padding:5px 9px; border-radius:7px; background:#f0f3f8; color:#45516a; font-size:12px; font-weight:750; }
-    .latest { background:var(--blue-soft); color:var(--blue); }
-    .type { color:var(--muted); font-size:12px; }
-    .card h3 { margin:17px 0 5px; font-size:18px; letter-spacing:-.02em; }
-    .card p { margin:0; color:var(--muted); font-size:13px; }
-    .actions { display:flex; align-items:center; gap:16px; margin-top:auto; padding-top:22px; }
-    .open {
-      display:inline-flex; align-items:center; justify-content:center; min-height:39px; padding:0 14px;
-      border-radius:9px; background:var(--blue); color:white; text-decoration:none; font-size:13px; font-weight:700;
-    }
-    .open:hover { background:#0e57c4; }
-    .file-link { color:var(--muted); font-size:12px; text-decoration:none; overflow-wrap:anywhere; }
-    .file-link:hover { color:var(--blue); }
-    .empty { display:none; padding:30px; border:1px dashed #cbd4e2; border-radius:14px; color:var(--muted); text-align:center; }
-    footer { margin-top:52px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
-    @media (max-width:560px) {
-      .shell { width:calc(100% - 28px); padding-top:34px; }
-      .toolbar { align-items:stretch; flex-direction:column; }
-      .count { padding-left:2px; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.55 Inter,"Segoe UI",Arial,sans-serif; }
+    a { color:inherit; }
+    .wrap { width:min(1160px,calc(100% - 48px)); margin:auto; }
+    .hero { min-height:490px; height:min(620px,70vh); position:relative; display:flex; align-items:flex-end; color:#fff; background:#36483b url("home-exterior.webp") center 53%/cover no-repeat; }
+    .hero:before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(13,21,15,.58),rgba(13,21,15,.08) 85%),linear-gradient(0deg,rgba(12,18,14,.48),transparent 58%); }
+    .hero-inner { position:relative; z-index:1; padding-bottom:58px; }
+    .home-name { margin:0 0 12px; font:400 clamp(40px,6vw,68px)/1.04 Georgia,"Times New Roman",serif; letter-spacing:-.035em; }
+    .hero-subtitle { margin:0; max-width:510px; color:rgba(255,255,255,.88); font-size:15px; }
+    main { padding:62px 0 86px; }
+    .intro { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:28px; }
+    .eyebrow { color:var(--green); font-size:10px; font-weight:750; letter-spacing:.18em; text-transform:uppercase; }
+    h1,h2,h3,p { margin-top:0; }
+    .intro h1 { margin:8px 0 0; font:400 clamp(30px,4vw,42px)/1.12 Georgia,serif; letter-spacing:-.025em; }
+    .intro p { max-width:410px; margin:0; color:var(--muted); font-size:13px; }
+    .room-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .room-card { min-height:176px; display:flex; flex-direction:column; justify-content:space-between; padding:23px; background:var(--white); border:1px solid var(--line); box-shadow:var(--shadow); text-decoration:none; transition:transform .2s,border-color .2s,box-shadow .2s; }
+    .room-card:hover { transform:translateY(-3px); border-color:#b9c8ba; box-shadow:0 18px 42px rgba(31,43,34,.1); }
+    .room-number { color:#9aa39a; font-size:11px; letter-spacing:.12em; }
+    .room-card h2 { margin:23px 0 4px; font:400 27px Georgia,serif; }
+    .room-bottom { display:flex; justify-content:space-between; align-items:center; gap:12px; color:var(--muted); font-size:11px; }
+    .arrow { color:var(--green-dark); font-size:19px; }
+    .toolbar { display:flex; justify-content:space-between; align-items:center; gap:16px; margin:0 0 22px; }
+    .back { border:0; padding:0; background:none; color:var(--green-dark); font:700 11px inherit; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; }
+    .back:hover { text-decoration:underline; text-underline-offset:4px; }
+    .search { width:min(340px,100%); position:relative; }
+    .search input { width:100%; height:42px; padding:0 13px 0 38px; border:1px solid var(--line); border-radius:2px; background:#fff; color:var(--ink); font:inherit; outline:none; }
+    .search input:focus { border-color:#9aaa9e; box-shadow:0 0 0 3px rgba(83,108,91,.1); }
+    .search svg { position:absolute; left:12px; top:12px; color:#879087; }
+    .room-title { margin:0 0 5px; font:400 clamp(30px,4vw,40px) Georgia,serif; }
+    .room-description { margin:0 0 24px; color:var(--muted); font-size:13px; }
+    .version-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+    .design-card { min-width:0; overflow:hidden; background:#fff; border:1px solid var(--line); box-shadow:var(--shadow); }
+    .preview { display:block; position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; background:#e9ece8; }
+    .preview iframe { position:absolute; inset:0; width:200%; height:200%; border:0; transform:scale(.5); transform-origin:top left; pointer-events:none; background:#fff; }
+    .preview-fallback { position:absolute; inset:0; display:grid; place-items:center; color:#7a847b; font-size:11px; letter-spacing:.08em; text-transform:uppercase; background:linear-gradient(135deg,#e7ebe6,#f7f8f6); }
+    .preview-label { position:absolute; left:13px; bottom:12px; padding:5px 8px; background:rgba(255,255,255,.92); color:#46574a; font-size:9px; font-weight:750; letter-spacing:.1em; text-transform:uppercase; }
+    .card-body { padding:19px 21px 18px; }
+    .card-meta { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .version { color:var(--muted); font-size:10px; font-weight:750; letter-spacing:.12em; text-transform:uppercase; }
+    .latest { padding:5px 8px; background:var(--soft); color:var(--green-dark); font-size:9px; font-weight:750; letter-spacing:.09em; text-transform:uppercase; }
+    .card-body h3 { margin:12px 0 5px; font:400 22px Georgia,serif; }
+    .card-body p { min-height:38px; margin:0; color:var(--muted); font-size:12px; }
+    .card-foot { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:16px; padding-top:13px; border-top:1px solid var(--line); }
+    .filename { min-width:0; overflow:hidden; color:#8a928b; font-size:10px; text-overflow:ellipsis; white-space:nowrap; }
+    .open { flex:none; color:var(--green-dark); font-size:10px; font-weight:750; letter-spacing:.1em; text-decoration:none; text-transform:uppercase; }
+    .open:hover { text-decoration:underline; text-underline-offset:4px; }
+    .empty { display:none; padding:30px; border:1px dashed #cbd3ca; color:var(--muted); text-align:center; }
+    footer { padding:19px 0 25px; border-top:1px solid var(--line); color:var(--muted); font-size:10px; letter-spacing:.08em; text-transform:uppercase; }
+    [hidden] { display:none !important; }
+    @media(max-width:800px) { .room-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:600px) {
+      .wrap { width:calc(100% - 30px); }
+      .hero { min-height:440px; height:62vh; background-position:56% center; }
+      .hero-inner { padding-bottom:39px; }
+      main { padding:44px 0 60px; }
+      .intro { display:block; }
+      .intro p { margin-top:12px; }
+      .room-grid,.version-grid { grid-template-columns:1fr; gap:13px; }
+      .room-card { min-height:145px; }
+      .toolbar { align-items:flex-start; flex-direction:column; }
+      .search { width:100%; }
     }
   </style>
 </head>
 <body>
-  <main class="shell">
-    <div class="topline"><span class="mark">R</span> Personal design library</div>
-    <h1>Room designs</h1>
-    <p class="intro">A single place to browse room layouts, compare design versions and open each interactive 3D preview.</p>
-
-    <div class="toolbar">
-      <label class="search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
-        <input id="search" type="search" placeholder="Search rooms or versions…" aria-label="Search rooms or versions">
-      </label>
-      <div class="count" id="count" aria-live="polite"></div>
+  <header class="hero">
+    <div class="hero-inner wrap">
+      <h1 class="home-name">Kandathiparambil</h1>
+      <p class="hero-subtitle">Home design collection</p>
     </div>
+  </header>
 
-    <div id="library"></div>
-    <div class="empty" id="empty">No matching designs. Try another search.</div>
+  <main class="wrap">
+    <section id="rooms-view">
+      <div class="intro">
+        <div><div class="eyebrow">Explore the home</div><h1>Rooms</h1></div>
+        <p>Select a room to view its design concepts and versions.</p>
+      </div>
+      <div class="room-grid" id="room-grid"></div>
+    </section>
 
-    <footer>Room Design Library · Add new files and entries in the <code>designs</code> list inside <code>index.html</code>.</footer>
+    <section id="versions-view" hidden>
+      <div class="toolbar">
+        <button class="back" id="back-button" type="button">← All rooms</button>
+        <label class="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+          <input id="search" type="search" placeholder="Search versions…" aria-label="Search versions">
+        </label>
+      </div>
+      <div class="eyebrow">Room designs</div>
+      <h2 class="room-title" id="selected-room"></h2>
+      <p class="room-description" id="room-description">Browse the available design versions below.</p>
+      <div class="version-grid" id="version-grid"></div>
+      <div class="empty" id="empty">No versions match your search.</div>
+    </section>
   </main>
+
+  <footer><div class="wrap">Kandathiparambil · Home design collection</div></footer>
 
   <script>
     /*
-      ADDING A NEW VERSION:
-      1. Upload the new .html file into the same GitHub repository as this index.html.
-      2. Add one object to the designs list below.
-      3. Keep file as a relative path. Use %20 for spaces, or preferably name files
-         with hyphens, for example: "kitchen-v1.html".
+      ADDING A ROOM:
+      Add its name to the rooms list. It will appear as a room tile on the homepage.
 
-      To add another room, use a new room value. Versions with the same room value
-      are automatically grouped together.
+      ADDING A VERSION:
+      Upload the HTML file beside index.html, then add an object to designs below.
+      Use the exact relative filename. Keep latest: true on only the newest version
+      of each room. The room tile opens a separate view containing its versions.
     */
+    const rooms = [
+      { name: "Bathroom", description: "Bathroom layouts and design concepts." }
+      // ,{ name: "Kitchen", description: "Kitchen layouts and design concepts." }
+      // ,{ name: "Bedroom", description: "Bedroom layouts and design concepts." }
+    ];
+
     const designs = [
       {
         room: "Bathroom",
-        version: "V2",
-        title: "Bathroom · Version 2",
-        description: "Updated bathroom layout with vanity, WC and shower views.",
-        file: "bathroom%20v2.html",
+        version: "V1",
+        title: "Blue bathroom concept",
+        description: "Blue palette concept with interactive viewpoints and room details.",
+        file: "bathroom%20blue%20v1.html",
         latest: true
       },
       {
         room: "Bathroom",
-        version: "V1",
-        title: "Bathroom · Blue concept",
-        description: "Blue colour concept with interactive 3D viewpoints.",
-        file: "bathroom%20blue%20v1.html",
+        version: "V2",
+        title: "Bathroom · Version 2",
+        description: "An alternate bathroom layout with vanity, WC and shower viewpoints.",
+        file: "bathroom%20v2.html",
         latest: false
       }
-
-      // Example for a future version:
-      // ,{
-      //   room: "Kitchen",
-      //   version: "V1",
-      //   title: "Kitchen · Version 1",
-      //   description: "First kitchen concept.",
-      //   file: "kitchen-v1.html",
-      //   latest: true
-      // }
     ];
 
-    const library = document.getElementById("library");
+    const roomsView = document.getElementById("rooms-view");
+    const versionsView = document.getElementById("versions-view");
+    const roomGrid = document.getElementById("room-grid");
+    const versionGrid = document.getElementById("version-grid");
+    const selectedRoom = document.getElementById("selected-room");
     const search = document.getElementById("search");
-    const count = document.getElementById("count");
     const empty = document.getElementById("empty");
+    let activeRoom = null;
 
-    function render() {
-      const term = search.value.trim().toLowerCase();
-      const groups = new Map();
-
-      designs.forEach(item => {
-        const haystack = [item.room, item.version, item.title, item.description, item.file].join(" ").toLowerCase();
-        if (term && !haystack.includes(term)) return;
-        if (!groups.has(item.room)) groups.set(item.room, []);
-        groups.get(item.room).push(item);
-      });
-
-      library.innerHTML = "";
-      let visible = 0;
-
-      for (const [room, items] of groups) {
-        visible += items.length;
-        const section = document.createElement("section");
-        section.className = "room";
-
-        const heading = document.createElement("div");
-        heading.className = "room-head";
-        const h2 = document.createElement("h2");
-        h2.textContent = room;
-        const meta = document.createElement("span");
-        meta.className = "room-meta";
-        meta.textContent = `${items.length} ${items.length === 1 ? "version" : "versions"}`;
-        heading.append(h2, meta);
-
-        const cards = document.createElement("div");
-        cards.className = "versions";
-
-        items.forEach(item => {
-          const card = document.createElement("article");
-          card.className = "card";
-
-          const top = document.createElement("div");
-          top.className = "card-top";
-          const version = document.createElement("span");
-          version.className = "version" + (item.latest ? " latest" : "");
-          version.textContent = item.version;
-          const type = document.createElement("span");
-          type.className = "type";
-          type.textContent = item.latest ? "Latest version" : "Saved version";
-          top.append(version, type);
-
-          const title = document.createElement("h3");
-          title.textContent = item.title;
-          const description = document.createElement("p");
-          description.textContent = item.description || "";
-
-          const actions = document.createElement("div");
-          actions.className = "actions";
-          const open = document.createElement("a");
-          open.className = "open";
-          open.href = item.file;
-          open.target = "_blank";
-          open.rel = "noopener";
-          open.textContent = "Open preview";
-          const file = document.createElement("a");
-          file.className = "file-link";
-          file.href = item.file;
-          file.textContent = "View file";
-          actions.append(open, file);
-
-          card.append(top, title, description, actions);
-          cards.append(card);
-        });
-
-        section.append(heading, cards);
-        library.append(section);
-      }
-
-      count.textContent = `${visible} ${visible === 1 ? "design" : "designs"}`;
-      empty.style.display = visible ? "none" : "block";
+    function openRoom(roomName) {
+      activeRoom = roomName;
+      const room = rooms.find(item => item.name === roomName);
+      selectedRoom.textContent = roomName;
+      document.getElementById("room-description").textContent =
+        room?.description || "Browse the available design versions below.";
+      search.value = "";
+      roomsView.hidden = true;
+      versionsView.hidden = false;
+      renderVersions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    search.addEventListener("input", render);
-    render();
+    function showRooms() {
+      activeRoom = null;
+      versionsView.hidden = true;
+      roomsView.hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderRooms() {
+      roomGrid.replaceChildren();
+      rooms.forEach((room, index) => {
+        const versions = designs.filter(item => item.room === room.name).length;
+        const link = document.createElement("a");
+        link.className = "room-card";
+        link.href = `#${encodeURIComponent(room.name.toLowerCase())}`;
+        link.addEventListener("click", event => {
+          event.preventDefault();
+          openRoom(room.name);
+        });
+        const number = document.createElement("span");
+        number.className = "room-number";
+        number.textContent = String(index + 1).padStart(2, "0");
+        const title = document.createElement("h2");
+        title.textContent = room.name;
+        const bottom = document.createElement("div");
+        bottom.className = "room-bottom";
+        const total = document.createElement("span");
+        total.textContent = `${versions} ${versions === 1 ? "design" : "designs"}`;
+        const arrow = document.createElement("span");
+        arrow.className = "arrow";
+        arrow.textContent = "↗";
+        bottom.append(total, arrow);
+        link.append(number, title, bottom);
+        roomGrid.append(link);
+      });
+    }
+
+    function renderVersions() {
+      const term = search.value.trim().toLowerCase();
+      const items = designs.filter(item => item.room === activeRoom &&
+        [item.version,item.title,item.description,item.file].join(" ").toLowerCase().includes(term));
+      versionGrid.replaceChildren();
+      items.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "design-card";
+        const preview = document.createElement("a");
+        preview.className = "preview";
+        preview.href = item.file;
+        preview.target = "_blank";
+        preview.rel = "noopener";
+        preview.setAttribute("aria-label", `Open ${item.title}`);
+        const fallback = document.createElement("div");
+        fallback.className = "preview-fallback";
+        fallback.textContent = "Loading design preview";
+        const frame = document.createElement("iframe");
+        frame.src = item.file;
+        frame.loading = "lazy";
+        frame.title = `${item.title} preview`;
+        frame.setAttribute("sandbox", "allow-scripts allow-same-origin");
+        frame.addEventListener("load", () => fallback.remove(), { once:true });
+        preview.append(fallback, frame);
+        const label = document.createElement("span");
+        label.className = "preview-label";
+        label.textContent = "Design preview";
+        preview.append(label);
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+        const meta = document.createElement("div");
+        meta.className = "card-meta";
+        const version = document.createElement("span");
+        version.className = "version";
+        version.textContent = `${item.room} / ${item.version}`;
+        meta.append(version);
+        if (item.latest) {
+          const badge = document.createElement("span");
+          badge.className = "latest";
+          badge.textContent = "Latest version";
+          meta.append(badge);
+        }
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+        const description = document.createElement("p");
+        description.textContent = item.description || "";
+        const foot = document.createElement("div");
+        foot.className = "card-foot";
+        const filename = document.createElement("span");
+        filename.className = "filename";
+        filename.textContent = decodeURIComponent(item.file);
+        const open = document.createElement("a");
+        open.className = "open";
+        open.href = item.file;
+        open.target = "_blank";
+        open.rel = "noopener";
+        open.textContent = "Open design ↗";
+        foot.append(filename, open);
+        body.append(meta, title, description, foot);
+        card.append(preview, body);
+        versionGrid.append(card);
+      });
+      empty.style.display = items.length ? "none" : "block";
+    }
+
+    document.getElementById("back-button").addEventListener("click", showRooms);
+    search.addEventListener("input", renderVersions);
+    renderRooms();
   </script>
 </body>
 </html>
