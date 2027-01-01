@@ -131,7 +131,7 @@ box(394,0,6,2,0,213,MF,walls.n);box(0,0,5,2,0,213,TF,walls.n);
 const open={main:true,wc:false};function swing(){main.rotation.y=open.main?Math.PI/2:0;wc.rotation.y=open.wc?Math.PI/2:0}swing();
 const O=new THREE.OrbitControls(C,G.domElement);O.maxPolarAngle=Math.PI/2-.02;O.minDistance=150;O.maxDistance=2000;
 let view='iso';
-function set(v){view=v;const k=Math.max(1,1.2/C.aspect);const p={iso:[480,620,620],sw:[-480,620,620],top:[0,850,1],door:[150,170,-150]}[v];
+function set(v){view=v;const k=Math.max(1,.85/C.aspect);const p={iso:[480,620,620],sw:[-480,620,620],top:[0,850,1],door:[150,170,-150]}[v];
 O.minDistance=v==='door'?1:150;O.target.set(v==='door'?-70:0,v==='door'?80:100,v==='door'?60:0);C.position.set(...p);if(v!=='door')C.position.multiplyScalar(k);O.update();draw()}
 function draw(){const p=C.position;walls.n.visible=p.z>-165||view==='door';walls.s.visible=p.z<165;walls.w.visible=p.x>-200;walls.e.visible=p.x<200;G.render(S,C)}
 function size(){G.setSize(el.clientWidth,el.clientHeight);C.aspect=el.clientWidth/el.clientHeight;C.updateProjectionMatrix();set(view)}

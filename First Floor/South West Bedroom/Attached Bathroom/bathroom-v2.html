@@ -66,12 +66,18 @@ tbox(8,82,80,130,41,40);box(8,2,50,stone,130,1,105);box(1,118,80,M(0xbfe3ea,.1,.
 const front=new T.Group();S.add(front);[80,122].forEach(x=>{cyl(2.5,1,chrome,x,140,129.5,'z',front);cyl(.9,7,chrome,x,140,126,'z',front)});cyl(1,46,chrome,101,140,122.5,'x',front);[92,110].forEach(x=>{cyl(.45,6,chrome,x,136,122.5,'y',front);cyl(.45,3,chrome,x,133,121,'z',front)});box(30,30,1,stone,187,120,129.5,front);box(26,26,1,grey,187,120,128.8,front);box(70,210,2,wood,35,105,130,front);cyl(1.5,8,chrome,62,100,127,'x',front);
 S.add(new T.HemisphereLight(0xffffff,0x8a8078,.85));const l=new T.PointLight(0xfff0dd,.55);l.position.set(110,230,90);S.add(l);
 const V=[[110,70,45,0,.62,300],[30,85,20,.35,.45,125],[88,50,25,-.2,.45,150],[175,120,20,-.3,.15,190],[22,20,20,.55,.3,120],[3,135,23,1.2,.12,125],[101,132,128,3.14,.12,115],[0,165,65,1.45,.05,160]];let s;
-function view(i){const v=V[i];s={t:new T.Vector3(v[0],v[1]+v[5]*.12,v[2]),a:v[3],p:v[4],d:v[5]};draw()}
+function view(i){const v=V[i];s={t:new T.Vector3(v[0],v[1]+v[5]*.12,v[2]),a:v[3],p:v[4],d:v[5],z:1};draw()}
 function draw(){if(!s)return;const w=el.clientWidth,h=el.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix();
-const d=s.d*1.55*Math.max(1,1.3/C.aspect);C.position.set(s.t.x+d*Math.sin(s.a)*Math.cos(s.p),s.t.y+d*Math.sin(s.p),s.t.z+d*Math.cos(s.a)*Math.cos(s.p));C.lookAt(s.t);front.visible=C.position.z<130;R.render(S,C)}
-let q;el.onpointerdown=e=>{q=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId)};el.onpointerup=el.onpointercancel=()=>q=null;
-el.onpointermove=e=>{if(!q)return;s.a-=(e.clientX-q[0])*.008;s.p=Math.max(0,Math.min(1.5,s.p+(e.clientY-q[1])*.006));q=[e.clientX,e.clientY];draw()};
-el.addEventListener('wheel',e=>{e.preventDefault();s.d=Math.max(70,Math.min(600,s.d+e.deltaY*.3));draw()},{passive:false});
+const d=s.d*1.55*Math.max(1,.75/C.aspect)*s.z;C.position.set(s.t.x+d*Math.sin(s.a)*Math.cos(s.p),s.t.y+d*Math.sin(s.p),s.t.z+d*Math.cos(s.a)*Math.cos(s.p));C.lookAt(s.t);front.visible=C.position.z<130;R.render(S,C)}
+const pts=new Map();let gap=0;
+el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,e);gap=0};
+const endPtr=e=>{pts.delete(e.pointerId);gap=0};
+el.onpointerup=el.onpointercancel=endPtr;
+el.onpointermove=e=>{const p=pts.get(e.pointerId);if(!p)return;pts.set(e.pointerId,e);
+if(pts.size>1){const[a,b]=[...pts.values()],g=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(gap)s.z=Math.max(.35,Math.min(3,s.z*gap/g));gap=g}
+else{s.a-=(e.clientX-p.clientX)*.008;s.p=Math.max(0,Math.min(1.5,s.p+(e.clientY-p.clientY)*.006))}
+draw()};
+el.addEventListener('wheel',e=>{e.preventDefault();s.z=Math.max(.35,Math.min(3,s.z*Math.exp(e.deltaY*.001)));draw()},{passive:false});
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(+b.dataset.v));addEventListener('resize',draw);view(0);
 </script></body></html>
 <style id="hb-style">

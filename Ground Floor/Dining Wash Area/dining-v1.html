@@ -74,8 +74,8 @@ const dm=M({map:tx('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
 box(4,201,78,[dm,dm,fr,fr,fr,fr],-2,100.5,-39,pv);box(3,2,9,chrome,1.5,100,-69,pv);
 // camera
 let th=0,ph=1.45,r=560,open=0,goal=0;
-function draw(){C.position.set(r*Math.sin(ph)*Math.sin(th),115+r*Math.cos(ph),70+r*Math.sin(ph)*Math.cos(th));C.lookAt(0,135,60);R.render(S,C)}
-function size(){const w=V.clientWidth,h=V.clientHeight;R.setSize(w,h);C.aspect=w/h;C.fov=w<h?60:45;C.updateProjectionMatrix();draw()}
+function draw(){const rr=r*Math.max(.95,Math.min(1,.45+C.aspect));C.position.set(rr*Math.sin(ph)*Math.sin(th),115+rr*Math.cos(ph),70+rr*Math.sin(ph)*Math.cos(th));C.lookAt(0,135,60);R.render(S,C)}
+function size(){const w=V.clientWidth,h=V.clientHeight;R.setSize(w,h);C.aspect=w/h;C.fov=45;C.updateProjectionMatrix();draw()}
 const pts=new Map();let gap=0;
 V.onpointerdown=e=>{V.setPointerCapture(e.pointerId);pts.set(e.pointerId,e)};
 V.onpointerup=V.onpointercancel=e=>{pts.delete(e.pointerId);gap=0};
