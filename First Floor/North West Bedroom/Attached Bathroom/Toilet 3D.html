@@ -104,11 +104,26 @@ const soap=add(new T.SphereGeometry(3.4,32,20),M(0xe8c98f,0,.45),14,105,18);soap
 const lo=new T.SphereGeometry(3.6,28,18),p=lo.attributes.position;for(let i=0;i<p.count;i++){const k=1+(Math.random()-.5)*.18;p.setXYZ(i,p.getX(i)*k*1.4,p.getY(i)*k*.8,p.getZ(i)*k)}lo.computeVertexNormals();add(lo,M(0xd6b98c,0,.95,{flatShading:true}),18,140.4,13).rotation.y=-.7}
 S.add(new T.HemisphereLight(0xffffff,0x8a8078,.85));const l=new T.PointLight(0xfff0dd,.55);l.position.set(110,230,90);S.add(l);
 const V=[[89,60,60,0,.8,290],[163,85,111,-1.35,.5,125],[138,50,30,-.2,.55,150],[47,120,20,.25,.15,190],[170,20,111,-1.4,.3,110],[172,135,73,-1.5,.15,68],[98,150,139,3.14,.1,140],[0,185,70,1.5,.05,170],[153,140,145,2.75,.22,85],[11,122,11,.8,.28,82],[157,80,120,-2.3,.85,75]];let s;
-function view(i){const v=V[i];s={t:new T.Vector3(v[0],v[1],v[2]),a:v[3],p:v[4],d:v[5]};draw()}
+function view(i){const v=V[i];s={t:new T.Vector3(v[0],v[1]+v[5]*.12,v[2]),a:v[3],p:v[4],d:v[5]};draw()}
 function draw(){if(!s)return;const w=el.clientWidth,h=el.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix();
-const d=s.d*Math.max(1,1.3/C.aspect);C.position.set(s.t.x+d*Math.sin(s.a)*Math.cos(s.p),s.t.y+d*Math.sin(s.p),s.t.z+d*Math.cos(s.a)*Math.cos(s.p));C.lookAt(s.t);front.visible=C.position.z<141;R.render(S,C)}
+const d=s.d*1.55*Math.max(1,1.3/C.aspect);C.position.set(s.t.x+d*Math.sin(s.a)*Math.cos(s.p),s.t.y+d*Math.sin(s.p),s.t.z+d*Math.cos(s.a)*Math.cos(s.p));C.lookAt(s.t);front.visible=C.position.z<141;R.render(S,C)}
 let q;el.onpointerdown=e=>{q=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId)};el.onpointerup=el.onpointercancel=()=>q=null;
 el.onpointermove=e=>{if(!q)return;s.a-=(e.clientX-q[0])*.008;s.p=Math.max(0,Math.min(1.5,s.p+(e.clientY-q[1])*.006));q=[e.clientX,e.clientY];draw()};
 el.addEventListener('wheel',e=>{e.preventDefault();s.d=Math.max(70,Math.min(600,s.d+e.deltaY*.3));draw()},{passive:false});
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(+b.dataset.v));addEventListener('resize',draw);view(0);
-</script></body></html>
+</script></body></html><style id="hb-style">
+html,body{overflow:hidden}#v{position:fixed!important;top:0;left:0;width:100vw;height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center}
+header,nav{position:fixed!important;top:56px;left:10px;right:10px;z-index:20;max-height:calc(100vh - 76px);overflow:auto;padding:12px!important;border-radius:10px;background:rgba(30,34,38,.88);color:#fff;backdrop-filter:blur(6px);box-shadow:0 8px 28px rgba(0,0,0,.35);display:none!important}
+html.ui-open header,html.ui-open nav{display:flex!important}
+header h1,header b{color:#fff}header label,header span,nav span{color:#fff}
+body>p{position:fixed;left:10px;bottom:8px;z-index:5;padding:4px 8px;border-radius:6px;background:rgba(30,34,38,.7);color:#fff;font-size:12px;pointer-events:none;display:none}
+html.ui-open body>p{display:block}
+#hb{position:fixed;top:10px;left:10px;z-index:30;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:10px;background:rgba(30,34,38,.88);color:#fff;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+</style>
+<button id="hb" type="button" aria-label="Toggle view controls" aria-expanded="false">&#9776;</button>
+<script>
+(function(){var h=document.documentElement,b=document.getElementById('hb');
+b.onclick=function(){var o=h.classList.toggle('ui-open');b.innerHTML=o?'&#10005;':'&#9776;';b.setAttribute('aria-expanded',o)};
+window.dispatchEvent(new Event('resize'));addEventListener('load',function(){dispatchEvent(new Event('resize'))});
+})();
+</script>
