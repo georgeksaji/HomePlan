@@ -66,7 +66,7 @@ box(8,80,7,14,40,2,0xf4f4f5,BD);
 // dressing unit: same 38 depth as the cupboard, full-width mirror with switch below
 box(0,294,60,36,0,63,CR);box(0,292,60,38,63,4,TK);
 [3,24,45].forEach(y=>{box(1,292,58,2,y,18,CR);box(23,290.5,14,1.5,y+12,1.5,0xa98b5e)});
-box(5,328,50,2,91,89,TK);box(6.5,327,47,1,92.5,86,0xbfd6e0);box(15,326.5,3,.6,101,66,0xeaf4f8);box(9,322,42,8,186,3,0xfffbe8);
+box(5,328,50,2,91,89,TK);box(6.5,327,47,1,92.5,86,0xbfd6e0);box(15,326.5,3,.6,101,66,0xeaf4f8);const vl=new THREE.Mesh(new THREE.BoxGeometry(42,3,8),new THREE.MeshLambertMaterial({color:0xc9c7c0}));vl.position.set(30-200,187.5,326-165);S.add(vl);
 [[3,12,0xd98c8c],[10,8,0xf1ece2],[51,15,0xb39c80]].forEach(([x,h,c])=>box(x,308,5,5,67,h,c));
 // cupboard x 60-310, 38 deep (front z 292): sliding shutters below bed height, hinged doors above
 box(60,294,250,36,0,213,CR);box(60,292,250,2,53,3,TK);
@@ -196,9 +196,10 @@ S.traverse(o=>{if(o.isMesh){o.receiveShadow=true;o.castShadow=!o.material.transp
 const spots=[],cops=[];[62,268].forEach(z=>{cyl(35,294,z,4,4,12,0x3a3c3f);const c=cyl(35,287.8,z,3,3,.6,0xc98a62);cops.push(c.material);
 const sp=new THREE.SpotLight(0xffe2b8,0,520,.62,.6,1);sp.position.set(-165,286,z-165);sp.target.position.set(-165,0,z-165);S.add(sp,sp.target);spots.push(sp)});
 const ml=new THREE.PointLight(0xfff2d0,0,170,2);ml.position.set(-170,180,145);S.add(ml);
+const mc=new THREE.SpotLight(0xffe0ae,0,260,.85,.85,1);mc.position.set(30,187,157);mc.target.position.set(30,67,148);S.add(mc,mc.target);
 const hemi=S.children.find(o=>o.isHemisphereLight);let lit=false;
-function lights(){hemi.intensity=lit?.38:.68;d.intensity=lit?.18:.42;pl.intensity=lit?.7:0;lp.intensity=lit?.8:0;ml.intensity=lit?.7:0;spots.forEach(x=>x.intensity=lit?.9:0);
-cops.forEach(m=>m.emissive.setHex(lit?0xffc88a:0));led.material.color.setHex(lit?0xfffbe8:0xb9bbbd)}lights();
+function lights(){hemi.intensity=lit?.38:.68;d.intensity=lit?.18:.42;pl.intensity=lit?.7:0;lp.intensity=lit?.8:0;ml.intensity=lit?.7:0;spots.forEach(x=>x.intensity=lit?.9:0);mc.intensity=lit?.95:0;
+cops.forEach(m=>m.emissive.setHex(lit?0xffc88a:0));led.material.color.setHex(lit?0xfffbe8:0xb9bbbd);vl.material.color.setHex(lit?0xfff3d1:0xc9c7c0);vl.material.emissive.setHex(lit?0xffd696:0)}lights();
 document.getElementById('bulb').onclick=()=>{lit=!lit;const b=document.getElementById('bulb');b.classList.toggle('on',lit);b.setAttribute('aria-pressed',lit);b.setAttribute('aria-label',lit?'Turn all lights off':'Turn all lights on');b.title=b.getAttribute('aria-label');lights();draw()};
 // everything mounted or built against a wall hides together with that wall
 S.updateMatrixWorld(true);S.children.slice().forEach(o=>{if(!(o.isMesh||o===LF))return;const b=new THREE.Box3().setFromObject(o);if(b.max.y<5||b.min.y>270)return;const c=b.getCenter(new THREE.Vector3()),x=c.x+200,z=c.z+165;
