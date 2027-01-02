@@ -66,6 +66,8 @@
     .card-body{padding:19px 21px 18px}.card-meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
     .version{color:#777e82;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
     .latest{padding:5px 8px;background:var(--soft-blue);color:var(--blue-dark);font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+    .old-tag{padding:5px 8px;background:#ecece9;color:#7b8285;font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+    .old-heading{grid-column:1/-1;margin:12px 0 0;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
     .card-body h3{margin:12px 0 5px;color:var(--blue);font-size:20px;line-height:1.25;font-weight:700}
     .card-body p{min-height:38px;margin:0;color:#41484c;font-size:12px}
     .card-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding-top:13px;border-top:1px solid #d9d9d6}
@@ -165,6 +167,7 @@
       { name: "Dining Area", slug: "dining-area", floor: "ground", description: "Dining wash area layouts and design concepts.", plan: "Ground%20Floor/Dining%20Wash%20Area/dining-plan.png" },
       { name: "George's Bathroom", slug: "georges-bathroom", floor: "first", description: "Bathroom layouts, finishes and design concepts.", plan: "First%20Floor/South%20West%20Bedroom/Attached%20Bathroom/bathroom-plan.png" },
       { name: "Treesa's Bathroom", slug: "treesas-bathroom", floor: "first", description: "Bathroom layouts, finishes and design concepts.", plan: "First%20Floor/North%20West%20Bedroom/Attached%20Bathroom/toilet-floor-plan-178x141.png" },
+      { name: "Treesa's Bedroom", slug: "treesas-bedroom", floor: "first", description: "Bedroom layouts and 3D design views." },
       { name: "George Bedroom", slug: "george-bedroom", floor: "first", description: "Bedroom layouts and 3D design views.", plan: "First%20Floor/South%20West%20Bedroom/bedroom-plan.png" }
     ];
 
@@ -186,6 +189,11 @@
         file: "First%20Floor/North%20West%20Bedroom/Attached%20Bathroom/Toilet%203D.html", latest: true
       },
       {
+        room: "Treesa's Bedroom", version: "V1", title: "Bedroom 3D · Version 1",
+        description: "Interactive 3D bedroom view with wall, top and ceiling views plus colour presets.",
+        file: "First%20Floor/North%20West%20Bedroom/treesas%20bedroom.html", latest: true
+      },
+      {
         room: "Dining Area", version: "V1", title: "Wash area concept",
         description: "3D view with wood vanity, light marble counter, stone tiles and backlit mirror.",
         file: "Ground%20Floor/Dining%20Wash%20Area/dining-v1.html", latest: true
@@ -196,24 +204,29 @@
         file: "Ground%20Floor/Dining%20Wash%20Area/dining-v2.html", latest: false
       },
       {
+        room: "George Bedroom", version: "V5", title: "Bedroom 3D · Version 5",
+        description: "Latest bedroom concept with 3D, wall, top and ceiling views, lighting and colour presets.",
+        file: "First%20Floor/South%20West%20Bedroom/v5.html", latest: true
+      },
+      {
         room: "George Bedroom", version: "V4", title: "Bedroom 3D · Version 4",
-        description: "Latest bedroom concept with five camera views and interactive colour customisation.",
-        file: "First%20Floor/South%20West%20Bedroom/bedroom-v4.html", latest: true
+        description: "Bedroom concept with five camera views and interactive colour customisation.",
+        file: "First%20Floor/South%20West%20Bedroom/bedroom-v4.html", latest: false
       },
       {
         room: "George Bedroom", version: "V3", title: "Bedroom 3D · Version 3",
         description: "Bedroom concept with updated wall, furniture and finish colours.",
-        file: "First%20Floor/South%20West%20Bedroom/bedroom-v3.html", latest: false
+        file: "First%20Floor/South%20West%20Bedroom/Old%20Designs/bedroom-v3.html", latest: false, old: true
       },
       {
         room: "George Bedroom", version: "V2", title: "Bedroom 3D · Version 2",
         description: "Bedroom concept with interactive viewpoints and furniture options.",
-        file: "First%20Floor/South%20West%20Bedroom/bedroom-v2.html", latest: false
+        file: "First%20Floor/South%20West%20Bedroom/Old%20Designs/bedroom-v2.html", latest: false, old: true
       },
       {
         room: "George Bedroom", version: "V1", title: "Bedroom 3D · Version 1",
         description: "Initial 3D bedroom concept with interactive viewpoints.",
-        file: "First%20Floor/South%20West%20Bedroom/bedroom-v1.html", latest: false
+        file: "First%20Floor/South%20West%20Bedroom/Old%20Designs/bedroom-v1.html", latest: false, old: true
       }
     ];
 
@@ -366,7 +379,9 @@
       const items = designs.filter(item => item.room === activeRoom &&
         [item.version, item.title, item.description, item.file].join(" ").toLowerCase().includes(term));
       versionGrid.replaceChildren();
-      items.forEach(item => {
+      const currentItems = items.filter(item => !item.old);
+      const oldItems = items.filter(item => item.old);
+      const addCard = item => {
         const card = document.createElement("article");
         card.className = "design-card";
         const isTarget = activeVersion && item.version === activeVersion;
@@ -403,6 +418,11 @@
           badge.className = "latest";
           badge.textContent = "Latest version";
           meta.append(badge);
+        } else if (item.old) {
+          const badge = document.createElement("span");
+          badge.className = "old-tag";
+          badge.textContent = "Old design";
+          meta.append(badge);
         }
         const title = document.createElement("h3");
         title.textContent = item.title;
@@ -427,7 +447,15 @@
         if (isTarget) title.setAttribute("aria-current", "true");
         card.append(preview, body);
         versionGrid.append(card);
-      });
+      };
+      currentItems.forEach(addCard);
+      if (oldItems.length) {
+        const heading = document.createElement("h3");
+        heading.className = "old-heading";
+        heading.textContent = "Old designs";
+        versionGrid.append(heading);
+        oldItems.forEach(addCard);
+      }
       empty.style.display = items.length ? "none" : "block";
     }
 
