@@ -317,3 +317,11 @@ header h1{grid-column:1/-1;margin:0}header select,header button{width:100%;min-w
 <style>#lm{position:fixed;top:52px;right:10px;z-index:31;display:flex;flex-direction:column;align-items:flex-end;gap:6px}#lm[hidden]{display:none}
 #lm button{display:flex;align-items:center;gap:6px;height:36px;min-height:0;padding:0 8px 0 10px;border:1px solid rgba(255,255,255,.28);border-radius:9px;background:rgba(30,34,38,.88);color:#fff;font:12px system-ui,sans-serif;cursor:pointer}
 #lm button[aria-pressed=true]{background:#ffd76a;color:#3a2f0b}#lm svg{width:20px;height:20px}</style>
+<script>
+// tapping outside closes the light switches and the menu
+document.addEventListener('pointerdown',function(e){
+var t=e.target,lm=document.getElementById('lm'),bulb=document.getElementById('bulb'),hb=document.getElementById('hb');
+if(!lm.hidden&&!lm.contains(t)&&!bulb.contains(t)){lm.hidden=true;bulb.setAttribute('aria-expanded','false')}
+if(document.documentElement.classList.contains('ui-open')&&!hb.contains(t)&&!t.closest('header'))hb.click();
+},true);
+</script>
