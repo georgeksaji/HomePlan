@@ -13,10 +13,11 @@ button{font:inherit;min-height:40px;padding:0 14px;border:1px solid #8896a3;bord
 #bulb{position:fixed;top:10px;right:10px;z-index:30;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:10px;background:rgba(30,34,38,.88);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 #bulb.on{background:#ffd76a;color:#3a2f0b}#bulb svg{width:24px;height:24px;display:block}
 </style></head><body>
-<header><h1>Bedroom 2, 400 × 330 cm</h1><button data-v="iso">3D view</button><button data-v="n">North wall</button><button data-v="s">South wall</button><button data-v="e">East wall</button><button data-v="w">West wall</button><button data-v="top">Top view</button><button data-v="roof">Ceiling view</button><button id="mv">Move bed 25 cm north</button><button id="lf">Show loft above doors</button><button id="dm">Close bedroom door</button><button id="dt">Open toilet door</button><button id="sn">Show floor sunlight</button><label>Wall paint <input type="color" id="wp" value="#d9cab3"></label><label>Cupboard doors <input type="color" id="cp" value="#f2ebdd"></label><select id="wl"><option value="">Wall presets</option></select><select id="fl"><option value="">Cupboard presets</option></select><select id="cl"><option value="">Top 10 combinations</option></select></header>
+<header><h1>Bedroom 2, 400 × 330 cm</h1><button data-v="iso">3D view</button><button data-v="n">North wall</button><button data-v="s">South wall</button><button data-v="e">East wall</button><button data-v="w">West wall</button><button data-v="mirror">Mirror view</button><button data-v="top">Top view</button><button data-v="roof">Ceiling view</button><button id="mv">Move bed 25 cm north</button><button id="lf">Show loft above doors</button><button id="dm">Close bedroom door</button><button id="dt">Open toilet door</button><button id="sn">Show floor sunlight</button><label>Wall paint <input type="color" id="wp" value="#d9cab3"></label><label>Cupboard doors <input type="color" id="cp" value="#f2ebdd"></label><select id="wl"><option value="">Wall presets</option></select><select id="fl"><option value="">Cupboard presets</option></select><select id="cl"><option value="">Top 10 combinations</option></select></header>
 <div id="v"></div><button id="bulb" type="button" aria-label="Turn all lights on" aria-pressed="false" title="Turn all lights on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg></button><p>Drag to rotate, scroll or pinch to zoom. Heights other than the worktable are assumed.</p>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Reflector.js"></script>
 <script>
 const el=document.getElementById('v'),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,5,5000),G=new THREE.WebGLRenderer({antialias:true,alpha:true});
 G.setPixelRatio(Math.min(devicePixelRatio,2));el.appendChild(G.domElement);
@@ -39,7 +40,7 @@ box(400,80,15,250,0,H,WC,walls.e);box(400,0,15,80,213,87,WC,walls.e);box(400,-15
 function win(g,side,a,len,panes){
 const b=(u,v,w,d,y,h,c)=>side==='w'?box(-15+v,u,d,w,y,h,c,g):box(u,-15+v,w,d,y,h,c,g);
 b(a,0,len,15,0,70,WC);b(a,0,len,15,213,H-213,WC);
-for(let i=0;i<=panes;i++)b(a+i*(len-5)/panes,0,5,8,70,143,i%panes?RD:W);
+for(let i=0;i<=panes;i++)b(a+i*(len-5)/panes,0,5,8,70,143,W);
 b(a,0,len,8,70,5,W);b(a,0,len,8,208,5,W);
 // wooden reveal lining and border panel
 b(a-7,15,len+14,2.5,63,7,W);b(a-7,15,len+14,2.5,213,7,W);b(a-7,15,7,2.5,70,143,W);b(a+len,15,7,2.5,70,143,W);
@@ -66,8 +67,41 @@ box(8,80,7,14,40,2,0xf4f4f5,BD);
 // dressing unit: same 38 depth as the cupboard, full-width mirror with switch below
 box(0,294,60,36,0,63,CR);box(0,292,60,38,63,4,TK);
 [3,24,45].forEach(y=>{box(1,292,58,2,y,18,CR);box(23,290.5,14,1.5,y+12,1.5,0xa98b5e)});
-box(5,328,50,2,91,89,TK);box(6.5,327,47,1,92.5,86,0xbfd6e0);box(15,326.5,3,.6,101,66,0xeaf4f8);const vl=new THREE.Mesh(new THREE.BoxGeometry(42,3,8),new THREE.MeshLambertMaterial({color:0xc9c7c0}));vl.position.set(30-200,187.5,326-165);S.add(vl);
-[[3,12,0xd98c8c],[10,8,0xf1ece2],[51,15,0xb39c80]].forEach(([x,h,c])=>box(x,308,5,5,67,h,c));
+box(5,328,50,2,91,89,TK);const vl=new THREE.Mesh(new THREE.BoxGeometry(42,3,8),new THREE.MeshLambertMaterial({color:0xc9c7c0}));vl.position.set(30-200,187.5,326-165);S.add(vl);
+// real reflective mirror
+const mg=new THREE.PlaneGeometry(47,86),mirror=THREE.Reflector?new THREE.Reflector(mg,{color:0x81878a,textureWidth:1024,textureHeight:1874,clipBias:.003}):new THREE.Mesh(mg,new THREE.MeshStandardMaterial({color:0xcdd3d6,metalness:.6,roughness:.15}));
+mirror.position.set(-170,135.5,161.9);mirror.rotation.y=Math.PI;S.add(mirror);
+// the reflection shows the whole room, including walls cut away from the main view
+if(THREE.Reflector){const reflect=mirror.onBeforeRender;mirror.onBeforeRender=function(...a){const t=Object.values(walls),was=t.map(o=>o.visible);t.forEach(o=>o.visible=true);reflect.apply(this,a);t.forEach((o,i)=>o.visible=was[i])}}
+// soft spread of the mirror light: halo on the wall, wash down the glass, pool on the counter
+const glows=[];
+function soft(w,h,stops,cx,cy,sx,sy,op){const c=document.createElement('canvas');c.width=c.height=256;const k=c.getContext('2d');
+k.translate(cx*256,cy*256);k.scale(sx*256,sy*256);const g=k.createRadialGradient(0,0,0,0,0,1);stops.forEach(([at,al])=>g.addColorStop(at,'rgba(255,214,160,'+al+')'));k.fillStyle=g;k.fillRect(-9,-9,18,18);
+const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false}));S.add(m);glows.push(m);return m}
+const fade=[[0,1],[.25,.62],[.5,.3],[.75,.09],[1,0]];
+const halo=soft(60,90,fade,.5,.5,.5,.5,.75);halo.position.set(-170,188,164.7);halo.rotation.y=Math.PI;
+const wash=soft(47,86,fade,.5,0,.75,.8,.28);wash.position.set(-170,135.5,161.7);wash.rotation.y=Math.PI;
+const pool=soft(60,38,fade,.5,.7,.55,.75,.5);pool.position.set(-170,67.15,146);pool.rotation.x=-Math.PI/2;
+// counter items (counter top is at 67 cm)
+{const fin=(o,r,m,a)=>{const t=o.material;t.roughness=r;t.metalness=m||0;if(a){t.transparent=true;t.opacity=a}return o},
+tube=(x,y,z,r,h,c,ro=.5,me=0,a)=>fin(cyl(x,y+h/2,z,r,r,h,c),ro,me,a),gold=(x,y,z,r,h)=>tube(x,y,z,r,h,0xc9a86a,.25,.7),
+ball=(x,y,z,r,c,sx=1,sy=1,sz=1,ro=.4,me=0,a)=>{const o=put(new THREE.SphereGeometry(r,20,14),new THREE.MeshStandardMaterial({color:c}),x-200,y,z-165,S);o.scale.set(sx,sy,sz);return fin(o,ro,me,a)};
+// wooden tray with two perfumes
+box(4,299,22,19,67,1,TK);box(4,299,22,1,68,1,TK);box(4,317,22,1,68,1,TK);box(4,300,1,17,68,1,TK);box(25,300,1,17,68,1,TK);
+box(7,307,6,4,68,9,0xe8b4a8,S,.7);gold(10,77,309,1,1.2);gold(10,78.2,309,1.8,2.4);
+ball(19,72,309,4,0xd9a441,1,1,.65,.1,.1,.75);gold(19,75.6,309,1,1.4);ball(19,78.4,309,1.7,0xc9a86a,1,1,1,.25,.7);
+// lipsticks
+[[8,0xa83245],[12,0xc46a6a]].forEach(([x,c])=>{gold(x,67,323,1.1,4);tube(x,71,323,.8,2.2,c,.4)});
+// lotion pump bottle and cream jar
+tube(32,67,320,3.2,13,0xf4efe6,.35);tube(32,73,320,3.25,4,0xb39c80,.6);gold(32,80,320,1.4,1.5);gold(32,81.5,320,.5,3);box(31.4,316,1.2,4.6,84.3,1.2,0xc9a86a);
+tube(33,67,303,3.6,4,0xf1d9d2,.2);gold(33,71,303,3.8,1.6);
+// jewellery dish with rings
+tube(43,67,311,4.5,1,0xfaf7f0,.2);[[42,310],[44.5,312.5]].forEach(([x,z])=>{const o=put(new THREE.TorusGeometry(1.2,.3,8,24),new THREE.MeshStandardMaterial({color:0xd4af63,roughness:.2,metalness:.8}),x-200,68.4,z-165,S);o.rotation.x=Math.PI/2});
+// cup of makeup brushes
+tube(52,67,319,3.4,9,0xd98c8c,.3);[[-1.6,.22,0x5a4636],[0,0,0xb39c80],[1.6,-.22,0x2a2a2c]].forEach(([dx,t,c])=>{const a=tube(52+dx,73,319,.45,11,0xc9a86a,.3,.6),b=ball(52+dx-Math.sin(t)*6.5,85,319,1.2,c,1,1.9,1,.9);a.rotation.z=b.rotation.z=t});
+// hairbrush lying flat
+ball(45,68.6,297.5,3.4,0x8a6f55,1.5,.45,1);ball(45,70,297.5,2.7,0x2a2a2c,1.5,.25,1,.9);box(49,296.4,9,2.2,67,1.8,0x8a6f55);}
+
 // cupboard x 60-310, 38 deep (front z 292): sliding shutters below bed height, hinged doors above
 box(60,294,250,36,0,213,CR);box(60,292,250,2,53,3,TK);
 for(let i=0;i<5;i++){const x=60+i*50;box(x+.3,i%2?290:292,49.4,2,3,50,CR);box(x+(i%2?4:43),i%2?288.5:290.5,3,1.5,18,20,0xa98b5e);
@@ -143,7 +177,7 @@ for(const sx of[-1,1])for(const sy of[-10,300])for(const sz of[-1,1]){const qx=s
 const u=qx*xx+qz*xz,v=qx*yx+qy*yy+qz*yz,w=qx*dx+qy*dy+qz*dz;
 req=Math.max(req,w+Math.abs(u)/th,w+Math.abs(v)/tv)}
 return Math.max(1,req/L)}
-function set(v){view=v;const up=v==='roof',wall='nsew'.includes(v);
+function set(v){view=v;if(v==='mirror'){fan.visible=false;C.fov=45;C.updateProjectionMatrix();O.maxPolarAngle=Math.PI/2-.02;O.minDistance=150;O.target.set(-170,125,160);C.position.set(-75,150,-80);O.update();draw();return}const up=v==='roof',wall='nsew'.includes(v);
 const p={iso:[430,600,-620],n:[0,150,620],s:[0,150,-620],e:[-620,150,0],w:[620,150,0],top:[0,850,1]}[v],ty=up?270:wall?130:100;
 fan.visible=up;C.fov=up?75:45;C.updateProjectionMatrix();O.maxPolarAngle=up?Math.PI-.05:Math.PI/2-.02;O.minDistance=150;
 O.target.set(0,ty,0);if(up)C.position.set(60,70,140);else{const k=fitK(p,ty);C.position.set(p[0]*k,ty+(p[1]-ty)*k,p[2]*k)}O.update();draw()}
@@ -196,9 +230,9 @@ S.traverse(o=>{if(o.isMesh){o.receiveShadow=true;o.castShadow=!o.material.transp
 const spots=[],cops=[];[62,268].forEach(z=>{cyl(35,294,z,4,4,12,0x3a3c3f);const c=cyl(35,287.8,z,3,3,.6,0xc98a62);cops.push(c.material);
 const sp=new THREE.SpotLight(0xffe2b8,0,520,.62,.6,1);sp.position.set(-165,286,z-165);sp.target.position.set(-165,0,z-165);S.add(sp,sp.target);spots.push(sp)});
 const ml=new THREE.PointLight(0xfff2d0,0,170,2);ml.position.set(-170,180,145);S.add(ml);
-const mc=new THREE.SpotLight(0xffe0ae,0,260,.85,.85,1);mc.position.set(30,187,157);mc.target.position.set(30,67,148);S.add(mc,mc.target);
+const mc=new THREE.SpotLight(0xffe0ae,0,260,1.05,1,1.4);mc.position.set(30,187,157);mc.target.position.set(30,67,148);S.add(mc,mc.target);
 const hemi=S.children.find(o=>o.isHemisphereLight);let lit=false;
-function lights(){hemi.intensity=lit?.38:.68;d.intensity=lit?.18:.42;pl.intensity=lit?.7:0;lp.intensity=lit?.8:0;ml.intensity=lit?.7:0;spots.forEach(x=>x.intensity=lit?.9:0);mc.intensity=lit?.95:0;
+function lights(){hemi.intensity=lit?.38:.68;d.intensity=lit?.18:.42;pl.intensity=lit?.7:0;lp.intensity=lit?.8:0;ml.intensity=lit?.35:0;glows.forEach(m=>m.visible=lit);spots.forEach(x=>x.intensity=lit?.9:0);mc.intensity=lit?.95:0;
 cops.forEach(m=>m.emissive.setHex(lit?0xffc88a:0));led.material.color.setHex(lit?0xfffbe8:0xb9bbbd);vl.material.color.setHex(lit?0xfff3d1:0xc9c7c0);vl.material.emissive.setHex(lit?0xffd696:0)}lights();
 document.getElementById('bulb').onclick=()=>{lit=!lit;const b=document.getElementById('bulb');b.classList.toggle('on',lit);b.setAttribute('aria-pressed',lit);b.setAttribute('aria-label',lit?'Turn all lights off':'Turn all lights on');b.title=b.getAttribute('aria-label');lights();draw()};
 // everything mounted or built against a wall hides together with that wall
