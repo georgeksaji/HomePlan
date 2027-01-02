@@ -106,7 +106,7 @@ const SK=0xc9bfa8;box(0,0,400,1.5,0,8,SK,walls.n);box(0,0,1.5,330,0,8,SK,walls.w
 function board(side,a,y,n,p){const w=(n+p*1.6)*5+4,g=walls[side],b=(u,len,d,yy,h,c)=>side==='w'?box(0,u,d,len,yy,h,c,g):side==='e'?box(400-d,u,d,len,yy,h,c,g):box(u,330-d,len,d,yy,h,c,g);
 let u=a-w/2;b(u,w,1.2,y,10,0xd5d8db);u+=2;for(let i=0;i<n;i++,u+=5)b(u+.5,4,2,y+2.5,5,0x8b9198);
 for(let i=0;i<p;i++,u+=8){b(u+.5,7,1.6,y+1.5,7,0xf4f4f4);[[3.2,5.5],[1.5,2.5],[5,2.5]].forEach(([du,dy])=>b(u+.5+du,1.2,1.9,y+1.5+dy,1.4,BK))}}
-box(0,52,1.2,36,46.5,10,0xd5d8db,walls.w);for(let i=0;i<4;i++)box(1.2,54+i*6,.8,4,49,5,0x8b9198,walls.w);box(1.2,78,.6,8,47.5,8,0xf4f4f4,walls.w);[[3,5.5],[1.4,2.5],[5.4,2.5]].forEach(([u,y])=>box(1.8,78+u,.4,1.2,47.5+y,1.4,BK,walls.w));board('e',200,92,2,2);board('n',385,120,2,0);board('s',30,71,1,1);
+box(0,52,1.2,36,46.5,10,0xd5d8db,walls.w);for(let i=0;i<4;i++)box(1.2,54+i*6,.8,4,49,5,0x8b9198,walls.w);box(1.2,78,.6,8,47.5,8,0xf4f4f4,walls.w);[[3,5.5],[1.4,2.5],[5.4,2.5]].forEach(([u,y])=>box(1.8,78+u,.4,1.2,47.5+y,1.4,BK,walls.w));board('e',200,92,2,2);board('s',30,71,1,1);
 // daylight: outdoor view, window glow and sun patches
 function paint(fn){const c=document.createElement('canvas');c.width=c.height=256;fn(c.getContext('2d'));return new THREE.CanvasTexture(c)}
 const sky=paint(k=>{const g=k.createLinearGradient(0,0,0,256);g.addColorStop(0,'#a9d3ff');g.addColorStop(.6,'#e4f2ff');g.addColorStop(1,'#fffaf0');k.fillStyle=g;k.fillRect(0,0,256,256);
