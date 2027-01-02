@@ -67,7 +67,13 @@
     .version{color:#777e82;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
     .latest{padding:5px 8px;background:var(--soft-blue);color:var(--blue-dark);font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
     .old-tag{padding:5px 8px;background:#ecece9;color:#7b8285;font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
-    .old-heading{grid-column:1/-1;margin:12px 0 0;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .old-group{grid-column:1/-1;margin-top:12px;padding-top:18px;border-top:1px solid var(--line)}
+    .old-heading{display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;list-style:none;user-select:none}
+    .old-heading::-webkit-details-marker{display:none}
+    .old-heading::before{content:"▸";font-size:11px;letter-spacing:0}
+    .old-group[open] .old-heading::before{content:"▾"}
+    .old-heading:hover{color:var(--blue)}
+    .old-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:18px}
     .card-body h3{margin:12px 0 5px;color:var(--blue);font-size:20px;line-height:1.25;font-weight:700}
     .card-body p{min-height:38px;margin:0;color:#41484c;font-size:12px}
     .card-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding-top:13px;border-top:1px solid #d9d9d6}
@@ -98,7 +104,7 @@
       .hero{min-height:200px;height:220px;background-position:56% center}
       .hero-inner,.wrap{width:calc(100% - 32px)}.hero-inner{padding-bottom:38px}main{padding:42px 0 60px}
       .intro{display:block}.intro p{margin-top:12px}.floor-nav{gap:7px;margin-bottom:28px}.floor-nav a{padding:8px 11px}
-      .room-grid,.version-grid{grid-template-columns:1fr;gap:13px}.room-card{min-height:165px}.floor-section{margin-bottom:34px}
+      .room-grid,.version-grid,.old-grid{grid-template-columns:1fr;gap:13px}.room-card{min-height:165px}.floor-section{margin-bottom:34px}
       .plan-card:not(.home-plan-card){flex-direction:column;align-items:flex-start}.plan-card:not(.home-plan-card) img{width:100%;max-width:100%;height:auto}
       .toolbar{align-items:flex-start;flex-direction:column;margin-bottom:26px}.search{width:100%}
     }
@@ -381,7 +387,7 @@
       versionGrid.replaceChildren();
       const currentItems = items.filter(item => !item.old);
       const oldItems = items.filter(item => item.old);
-      const addCard = item => {
+      const addCard = (item, grid = versionGrid) => {
         const card = document.createElement("article");
         card.className = "design-card";
         const isTarget = activeVersion && item.version === activeVersion;
@@ -446,15 +452,20 @@
         });
         if (isTarget) title.setAttribute("aria-current", "true");
         card.append(preview, body);
-        versionGrid.append(card);
+        grid.append(card);
       };
-      currentItems.forEach(addCard);
+      currentItems.forEach(item => addCard(item));
       if (oldItems.length) {
-        const heading = document.createElement("h3");
-        heading.className = "old-heading";
-        heading.textContent = "Old designs";
-        versionGrid.append(heading);
-        oldItems.forEach(addCard);
+        const details = document.createElement("details");
+        details.className = "old-group";
+        const summary = document.createElement("summary");
+        summary.className = "old-heading";
+        summary.textContent = `Old designs (${oldItems.length})`;
+        const oldGrid = document.createElement("div");
+        oldGrid.className = "old-grid";
+        details.append(summary, oldGrid);
+        versionGrid.append(details);
+        oldItems.forEach(item => addCard(item, oldGrid));
       }
       empty.style.display = items.length ? "none" : "block";
     }
